@@ -14,15 +14,14 @@ jobs:
 
       - name: Set up Index
         run: |
-          wget -O sysand https://github.com/sensmetry/sysand/releases/download/v0.0.10/sysand-linux-x86_64
-          chmod +x sysand
-          ./sysand env
-          for i in $(find packages -name "*.kpar"); do
-            name=$(unzip -p "$i" .project.json | jq -r '.name')
-            full_urn="urn:kpar:$name"
-            ./sysand env install --path "$i" --no-deps --allow-multiple $full_urn
+          curl -fsSL https://github.com/sensmetry/sysand/releases/download/v0.2.1/sysand-linux-x86_64-gnu.tar.gz -o sysand.tar.gz
+          tar -xzf sysand.tar.gz sysand
+          ./sysand index init --index-root index
+          shopt -s globstar nullglob
+          for archive in packages/**/*.kpar; do
+            name=$(unzip -p "$archive" .project.json | jq -er '.name')
+            ./sysand index add --index-root index --kpar-path "$archive" "urn:kpar:$name"
           done
-          mv sysand_env index
 
       - name: Upload index folder
         uses: actions/upload-artifact@v4

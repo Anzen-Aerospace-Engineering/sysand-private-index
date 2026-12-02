@@ -14,10 +14,10 @@ task successfully.
 1. Install Sysand following [this
 guide](https://docs.sysand.org/getting_started/installation.html#download-latest-release),
 but make sure to use
-[v0.0.10](https://github.com/sensmetry/sysand/releases/v0.0.10/)
+[v0.2.1](https://github.com/sensmetry/sysand/releases/v0.2.1/)
 instead of the latest one to avoid incompatibilities.
 2. Create a new folder to host your SysML v2 project.
-3. Inside the project folder, execute `sysand init`.
+3. Inside the project folder, execute `sysand init --publisher "<publisher>"`.
 4. Add a copy of `.env.example` to the project folder, rename it to
    `.env`, and replace the GitHub bearer token placeholder with the
    actual token (see below on how to create it or ask Fernando for the
@@ -26,7 +26,7 @@ instead of the latest one to avoid incompatibilities.
 5. Put a copy of `sysand.toml` inside the project folder.
 6. Run `sysand add urn:kpar:<package-name>`. You can check the
    existing packages with `curl
-   https://raw.githubusercontent.com/Anzen-Aerospace-Engineering/sysand-private-index/refs/heads/index/entries.txt`. For
+   https://raw.githubusercontent.com/Anzen-Aerospace-Engineering/sysand-private-index/refs/heads/index/index.json`. For
    example, add the empty test package with `sysand add
    urn:kpar:sysmlv2-test`.
 
@@ -87,14 +87,9 @@ The URL of the index is:
      versions of the same project, the `.kpar`s do not overwrite each other
      accidentally.
 2. When commit lands on `main`, a new workflow starts that:
-    1. Uses Sysand to create an environment ([`sysand
-       env`](https://docs.sysand.org/commands/env.html))
-    2. Uses Sysand to install all `.kpar`s from `packages/**` folder ([`sysand
-       env install --path /path/to/kpar --no-deps --allow-multiple <IRI as
-       described in step
-       1.>`](https://docs.sysand.org/commands/env/install.html))
-    3. Copies all contents of `sysand_env` folder to `index` folder and saves
-       the index folder as an artifact
+    1. Creates a fresh index with `sysand index init --index-root index`.
+    2. Adds each archive with `sysand index add --index-root index --kpar-path <archive> urn:kpar:<name>`.
+    3. Uploads the generated `index` folder as a workflow artifact.
     4. Checks out the `index` branch, `git reset --hard`s to a commit that made
        the `index` branch have no files.
     5. Extracts the `index` contents from the build artifact.
@@ -145,7 +140,7 @@ You need to set up a GitHub repo as follows:
 - Push the `index` branch to GitHub.
 - Check out `main` branch again.
 - Enter that SHA into the [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
-  file, line 54 (the one with `git reset --hard`).
+  file, in the `git reset --hard` step.
 - Commit and push the SHA change.
 - You should be good to go! Whenever you add a `.kpar` file to the `packages`
   folder, the CI should trigger and the package should become available through
