@@ -1,0 +1,32 @@
+{
+  "index": {
+    "SystemParts": "SystemAnalysis/SystemParts.sysml",
+    "SystemRequirements": "SystemAnalysis/SystemRequirements.sysml",
+    "LogicalParts": "LogicalArchitecture/LogicalParts.sysml",
+    "SystemStates": "SystemAnalysis/SystemStates.sysml",
+    "SystemFunctions": "SystemAnalysis/SystemFunctions.sysml"
+  },
+  "created": "2026-04-06T10:37:49.892064405Z",
+  "checksum": {
+    "SystemAnalysis/SystemParts.sysml": {
+      "value": "183fec65fe62680d213e768ed01be15108e49be38036dc09a660e815f8fe7861",
+      "algorithm": "SHA256"
+    },
+    "SystemAnalysis/SystemRequirements.sysml": {
+      "value": "1692fb8c27f624d89194deac22b8cdf0623fba2d0d3ed66b7803815770049fb8",
+      "algorithm": "SHA256"
+    },
+    "LogicalArchitecture/LogicalParts.sysml": {
+      "value": "e2d88b3ebad22f28aaf5b380b9e00e5e8402989af64241bf60804ca314f9820b",
+      "algorithm": "SHA256"
+    },
+    "SystemAnalysis/SystemStates.sysml": {
+      "value": "9fc1ee23d7e3a9c4d80618f453853d0083995a7b39bb9de5e114dc9b6ef79af7",
+      "algorithm": "SHA256"
+    },
+    "SystemAnalysis/SystemFunctions.sysml": {
+      "value": "14e88a6bb5f2e21b638f31a0edbfb7d52ae713f7df7392bc776b8459b441c644",
+      "algorithm": "SHA256"
+    }
+  }
+}

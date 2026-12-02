@@ -1,0 +1,13 @@
+{
+  "projects": [
+    {
+      "iri": "urn:kpar:sysmlv2-test"
+    },
+    {
+      "iri": "urn:kpar:test-sysand-package"
+    },
+    {
+      "iri": "urn:kpar:wbs-arp4761a"
+    }
+  ]
+}

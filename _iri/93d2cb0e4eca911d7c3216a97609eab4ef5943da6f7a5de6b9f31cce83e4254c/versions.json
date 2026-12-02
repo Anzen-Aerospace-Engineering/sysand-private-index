@@ -1,0 +1,52 @@
+{
+  "versions": [
+    {
+      "version": "0.0.8",
+      "usage": [],
+      "kpar_size": 16704,
+      "kpar_digest": "sha256:1b7a23ad4786d9874201706e55345b2ea8f7a742ad4cc5b31872ae69c79c5a7e"
+    },
+    {
+      "version": "0.0.7",
+      "usage": [],
+      "kpar_size": 13123,
+      "kpar_digest": "sha256:86467c80e68c407ca2418052ba1f8f302d7acea5da669aa81470959956f50fdf"
+    },
+    {
+      "version": "0.0.6",
+      "usage": [],
+      "kpar_size": 11435,
+      "kpar_digest": "sha256:e671b9a8267efc8b403b3894bcfd71eadb4ee424dfac4a8cd5982e439e418c0d"
+    },
+    {
+      "version": "0.0.5",
+      "usage": [],
+      "kpar_size": 10967,
+      "kpar_digest": "sha256:5ec8d98ee2167831ace38d07a9733e4cf2f2d758dd4c4cea14fd171e7573fa07"
+    },
+    {
+      "version": "0.0.4",
+      "usage": [],
+      "kpar_size": 6045,
+      "kpar_digest": "sha256:e7d0756e6895f136260c3f9096199aaf4f0477f271ac437610310120cd0c8850"
+    },
+    {
+      "version": "0.0.3",
+      "usage": [],
+      "kpar_size": 2438,
+      "kpar_digest": "sha256:da993159b111eaa409e90b2aef3c24ce3303b274f05d1affbeeb235be63ba19d"
+    },
+    {
+      "version": "0.0.2",
+      "usage": [],
+      "kpar_size": 1596,
+      "kpar_digest": "sha256:86ac5cf6293748464d0d4cb4ca5b5d280b07673fb112114880d915aa3507bf6a"
+    },
+    {
+      "version": "0.0.1",
+      "usage": [],
+      "kpar_size": 1198,
+      "kpar_digest": "sha256:5ed17835be585f2117f870a12be1f73d04da9d9a2bd4cb26dc967bf06f3a082f"
+    }
+  ]
+}
